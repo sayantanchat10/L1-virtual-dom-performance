@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Virtual DOM</title>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + ReactDOM + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    function App() {
+      const [title, setTitle] = React.useState("Original Title");
+      const [reactUpdates, setReactUpdates] = React.useState(0);
+
+      const changeTitle = () => {
+        setTitle("React Changed!");
+        setReactUpdates(prev => prev + 1);
+      };
+
+      return (
+        <div>
+          <h1>{title}</h1>
+          <p>DOM Updates: {reactUpdates}</p>
+          <button onClick={changeTitle}>Change Title (React)</button>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
